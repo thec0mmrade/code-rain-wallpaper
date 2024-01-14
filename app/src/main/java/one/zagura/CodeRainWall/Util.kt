@@ -1,4 +1,4 @@
-package io.posidon.android.coderain
+package one.zagura.CodeRainWall
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect

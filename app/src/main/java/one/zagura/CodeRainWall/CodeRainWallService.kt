@@ -1,4 +1,4 @@
-package io.posidon.android.coderain
+package one.zagura.CodeRainWall
 
 import android.app.WallpaperColors
 import android.content.Context
@@ -15,12 +15,8 @@ import androidx.core.graphics.toColor
 import androidx.core.graphics.toXfermode
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.MainScope
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.random.Random
@@ -32,17 +28,17 @@ val FOREGROUND_COLOR_KEY = intPreferencesKey("foreground-color")
 val ACCENT_COLOR_KEY = intPreferencesKey("accent-color")
 val GLOW_COLOR_KEY = intPreferencesKey("glow-color")
 
-val BACKGROUND_COLOR_DEFAULT = 0x17101e
-val FOREGROUND_COLOR_DEFAULT = 0x654dc6
-val ACCENT_COLOR_DEFAULT = 0xaa4dff
-val GLOW_COLOR_DEFAULT = 0xaa33ff
+val BACKGROUND_COLOR_DEFAULT = 0x111111
+val FOREGROUND_COLOR_DEFAULT = 0x999999
+val ACCENT_COLOR_DEFAULT = 0xffffff
+val GLOW_COLOR_DEFAULT = 0xdddddd
 
 class CodeRainWallService : WallpaperService() {
 
     private var engine: Engine? = null
 
     override fun onCreateEngine() = Engine().also { engine = it }
-    private val frameRate = 60
+    private val frameRate = 24
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         engine?.loadColors()
@@ -105,15 +101,7 @@ class CodeRainWallService : WallpaperService() {
             loadColors()
         }
 
-        private fun setDimensions() {
-            val cells = mViewWidth / cellWidth
-            yPositions = IntArray(cells.toInt())
-            waitUntil = DoubleArray(cells.toInt())
-            xOffset = (cells % 1) * cellWidth
-            maxI = (mViewHeight / cellHeight).toInt()
-        }
-
-        internal fun loadColors() {
+        fun loadColors() {
             MainScope().launch {
                 val data = colorSettings.data.first()
                 val backgroundColor = (data[BACKGROUND_COLOR_KEY] ?: BACKGROUND_COLOR_DEFAULT) and 0xffffff
@@ -128,6 +116,14 @@ class CodeRainWallService : WallpaperService() {
                     notifyColorsChanged()
                 }
             }
+        }
+
+        private fun setDimensions() {
+            val cells = mViewWidth / cellWidth
+            yPositions = IntArray(cells.toInt())
+            waitUntil = DoubleArray(cells.toInt())
+            xOffset = (cells % 1) * cellWidth
+            maxI = (mViewHeight / cellHeight).toInt()
         }
 
         private fun fullClear(canvas: Canvas) = canvas.drawPaint(fullClearPaint)

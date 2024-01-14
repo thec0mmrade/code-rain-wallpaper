@@ -1,13 +1,9 @@
-package io.posidon.android.coderain.ui.theme
+package one.zagura.CodeRainWall.ui.theme
 
 import android.app.Activity
 import android.content.Context
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
@@ -15,12 +11,15 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.graphics.luminance
 import androidx.core.view.ViewCompat
-import io.posidon.android.coderain.*
 import kotlinx.coroutines.flow.map
+import one.zagura.CodeRainWall.ACCENT_COLOR_DEFAULT
+import one.zagura.CodeRainWall.ACCENT_COLOR_KEY
+import one.zagura.CodeRainWall.BACKGROUND_COLOR_DEFAULT
+import one.zagura.CodeRainWall.BACKGROUND_COLOR_KEY
+import one.zagura.CodeRainWall.colorSettings
 
 @Composable
 fun Context.CodeRainTheme(

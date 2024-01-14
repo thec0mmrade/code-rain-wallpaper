@@ -1,4 +1,4 @@
-package io.posidon.android.coderain
+package one.zagura.CodeRainWall
 
 import android.app.WallpaperManager
 import android.content.ComponentName
@@ -19,15 +19,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.LifecycleOwner
 import com.godaddy.android.colorpicker.ClassicColorPicker
-import io.posidon.android.coderain.ui.theme.CodeRainTheme
+import one.zagura.CodeRainWall.ui.theme.CodeRainTheme
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 

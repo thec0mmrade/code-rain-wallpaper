@@ -1,4 +1,4 @@
-package io.posidon.android.coderain.ui.theme
+package one.zagura.CodeRainWall.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
