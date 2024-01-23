@@ -1,0 +1,6 @@
+Improved wallpaper settings UI
+
+Added translations
+Lowered minimum android version
+
+Fixed wallpaper not being updated when settings are changed
