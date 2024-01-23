@@ -1,0 +1,7 @@
+<resources>
+    <string name="background">Fondo</string>
+    <string name="foreground">Texto</string>
+    <string name="accent">Acento</string>
+    <string name="glow">Brillo</string>
+    <string name="set_wallpaper">Fijar fondo de pantalla</string>
+</resources>

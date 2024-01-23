@@ -1,0 +1,7 @@
+<resources>
+    <string name="background">Фон</string>
+    <string name="foreground">Техт</string>
+    <string name="accent">Акцент</string>
+    <string name="glow">Свет</string>
+    <string name="set_wallpaper">Установить фон экрана</string>
+</resources>

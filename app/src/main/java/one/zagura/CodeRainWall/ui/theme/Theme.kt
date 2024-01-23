@@ -2,9 +2,9 @@ package one.zagura.CodeRainWall.ui.theme
 
 import android.app.Activity
 import android.content.Context
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material.MaterialTheme
+import androidx.compose.material.darkColors
+import androidx.compose.material.lightColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
@@ -12,8 +12,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
-import androidx.core.graphics.luminance
-import androidx.core.view.ViewCompat
+import androidx.core.graphics.ColorUtils
+import androidx.core.view.WindowCompat
 import kotlinx.coroutines.flow.map
 import one.zagura.CodeRainWall.ACCENT_COLOR_DEFAULT
 import one.zagura.CodeRainWall.ACCENT_COLOR_KEY
@@ -37,36 +37,35 @@ fun Context.CodeRainTheme(
     }.collectAsState(initial = 0)
     val bg = Color(backgroundColor.value or 0xff000000.toInt())
     val accent = Color(accentColor.value or 0xff000000.toInt())
-    val isDark = backgroundColor.value.luminance < 0.3f
-    val colorScheme = if (isDark) darkColorScheme(
-        background = bg,
+    val l = DoubleArray(3).apply { ColorUtils.colorToLAB(backgroundColor.value, this) }[0]
+    val isDark = l < 50f
+    val bgDarkened = Color(ColorUtils.blendARGB(bg.toArgb(), 0xff000000.toInt(), 0.5f))
+    val colors = if (isDark) darkColors(
+        background = bgDarkened,
+        surface = bg,
         primary = accent,
         secondary = accent,
-        tertiary = accent,
         onPrimary = bg,
         onSecondary = bg,
-        onTertiary = bg,
-        outline = Color(0x22ffffff),
-    ) else lightColorScheme(
-        background = bg,
+    ) else lightColors(
+        background = bgDarkened,
+        surface = bg,
         primary = accent,
         secondary = accent,
-        tertiary = accent,
         onPrimary = bg,
         onSecondary = bg,
-        onTertiary = bg,
-        outline = Color(0x22000000),
     )
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
-            (view.context as Activity).window.statusBarColor = bg.toArgb()
-            ViewCompat.getWindowInsetsController(view)?.isAppearanceLightStatusBars = !isDark
+            val window = (view.context as Activity).window
+            window.statusBarColor = bgDarkened.toArgb()
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !isDark
         }
     }
 
     MaterialTheme(
-        colorScheme = colorScheme,
+        colors = colors,
         typography = Typography,
         content = content
     )

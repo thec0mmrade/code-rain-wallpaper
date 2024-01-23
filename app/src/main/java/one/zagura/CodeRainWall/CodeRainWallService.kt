@@ -10,6 +10,7 @@ import android.os.Looper
 import android.service.wallpaper.WallpaperService
 import android.view.SurfaceHolder
 import androidx.annotation.RequiresApi
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.luminance
 import androidx.core.graphics.toColor
 import androidx.core.graphics.toXfermode
@@ -23,15 +24,15 @@ import kotlin.random.Random
 
 val Context.colorSettings by preferencesDataStore("color")
 
-val BACKGROUND_COLOR_KEY = intPreferencesKey("background-color")
-val FOREGROUND_COLOR_KEY = intPreferencesKey("foreground-color")
-val ACCENT_COLOR_KEY = intPreferencesKey("accent-color")
-val GLOW_COLOR_KEY = intPreferencesKey("glow-color")
+val BACKGROUND_COLOR_KEY = intPreferencesKey("cBG")
+val FOREGROUND_COLOR_KEY = intPreferencesKey("cFG")
+val ACCENT_COLOR_KEY = intPreferencesKey("cAccent")
+val GLOW_COLOR_KEY = intPreferencesKey("cGlow")
 
-val BACKGROUND_COLOR_DEFAULT = 0x111111
-val FOREGROUND_COLOR_DEFAULT = 0x999999
-val ACCENT_COLOR_DEFAULT = 0xffffff
-val GLOW_COLOR_DEFAULT = 0xdddddd
+const val BACKGROUND_COLOR_DEFAULT = 0x111111
+const val FOREGROUND_COLOR_DEFAULT = 0x999999
+const val ACCENT_COLOR_DEFAULT = 0xffffff
+const val GLOW_COLOR_DEFAULT = 0xdddddd
 
 class CodeRainWallService : WallpaperService() {
 
@@ -47,48 +48,44 @@ class CodeRainWallService : WallpaperService() {
 
     inner class Engine : WallpaperService.Engine() {
 
-        var mViewWidth = 0
-        var mViewHeight = 0
+        private var viewWidth = 0
+        private var viewHeight = 0
 
-        var yPositions = IntArray(0)
-        var xOffset = 0f
-        var maxI = 0
-        var waitUntil = DoubleArray(0)
-        var lastRedX = 0
-        var lastRedY = 0
-        var cellWidth = 64f
-        var cellHeight = 64f
-        val trailBlurF = 0.05f
-        val blurF = 0.04f
-        val glowF = 1.2f
+        private var yPositions = IntArray(0)
+        private var xOffset = 0f
+        private var maxI = 0
+        private var waitUntil = DoubleArray(0)
+        private var lastRedX = 0
+        private var lastRedY = 0
+        private var cellWidth = 64f
+        private var cellHeight = 64f
+        private val trailBlurF = 0.05f
+        private val blurF = 0.04f
+        private val glowF = 1.2f
 
-        private val clearPaint = Paint().apply {
-            style = Paint.Style.FILL
-        }
-        private val fullClearPaint = Paint().apply {
-            style = Paint.Style.FILL
-        }
+        private var clearColor = 0
+        private var fullClearColor = 0
         private val charPaint = Paint().apply {
             style = Paint.Style.FILL
-            typeface = resources.getFont(R.font.nasin_nanpa)
+            typeface = ResourcesCompat.getFont(this@CodeRainWallService, R.font.nasin_nanpa)
             textSize = cellHeight * 0.9f
             maskFilter = BlurMaskFilter(cellHeight * blurF, BlurMaskFilter.Blur.NORMAL)
         }
         private val accentTrailPaint = Paint().apply {
             style = Paint.Style.FILL
-            typeface = resources.getFont(R.font.nasin_nanpa)
+            typeface = ResourcesCompat.getFont(this@CodeRainWallService, R.font.nasin_nanpa)
             textSize = cellHeight * 0.9f
             maskFilter = BlurMaskFilter(cellHeight * trailBlurF, BlurMaskFilter.Blur.NORMAL)
         }
         private val accentPaint = Paint().apply {
             style = Paint.Style.FILL
-            typeface = resources.getFont(R.font.nasin_nanpa)
+            typeface = ResourcesCompat.getFont(this@CodeRainWallService, R.font.nasin_nanpa)
             textSize = cellHeight * 0.9f
             maskFilter = BlurMaskFilter(cellHeight * blurF, BlurMaskFilter.Blur.NORMAL)
         }
         private val glowPaint = Paint().apply {
             style = Paint.Style.FILL
-            typeface = resources.getFont(R.font.nasin_nanpa)
+            typeface = ResourcesCompat.getFont(this@CodeRainWallService, R.font.nasin_nanpa)
             textSize = cellHeight * 0.9f
             maskFilter = BlurMaskFilter(cellHeight * glowF, BlurMaskFilter.Blur.NORMAL)
             xfermode = PorterDuff.Mode.ADD.toXfermode()
@@ -106,8 +103,8 @@ class CodeRainWallService : WallpaperService() {
                 val data = colorSettings.data.first()
                 val backgroundColor = (data[BACKGROUND_COLOR_KEY] ?: BACKGROUND_COLOR_DEFAULT) and 0xffffff
                 val foregroundColor = (data[FOREGROUND_COLOR_KEY] ?: FOREGROUND_COLOR_DEFAULT) and 0xffffff
-                clearPaint.color = backgroundColor or 0xdd000000.toInt()
-                fullClearPaint.color = backgroundColor or 0xff000000.toInt()
+                clearColor = backgroundColor or 0xdd000000.toInt()
+                fullClearColor = backgroundColor or 0xff000000.toInt()
                 charPaint.color = foregroundColor or 0x88000000.toInt()
                 accentTrailPaint.color = foregroundColor or 0xff000000.toInt()
                 accentPaint.color = (data[ACCENT_COLOR_KEY] ?: ACCENT_COLOR_DEFAULT) or 0xff000000.toInt()
@@ -119,16 +116,16 @@ class CodeRainWallService : WallpaperService() {
         }
 
         private fun setDimensions() {
-            val cells = mViewWidth / cellWidth
+            val cells = viewWidth / cellWidth
             yPositions = IntArray(cells.toInt())
             waitUntil = DoubleArray(cells.toInt())
             xOffset = (cells % 1) * cellWidth
-            maxI = (mViewHeight / cellHeight).toInt()
+            maxI = (viewHeight / cellHeight).toInt()
         }
 
-        private fun fullClear(canvas: Canvas) = canvas.drawPaint(fullClearPaint)
+        private fun fullClear(canvas: Canvas) = canvas.drawColor(fullClearColor)
 
-        private fun clear(canvas: Canvas) = canvas.drawPaint(clearPaint)
+        private fun clear(canvas: Canvas) = canvas.drawColor(clearColor)
 
         private fun draw(canvas: Canvas) {
             for (i in yPositions.indices) {
@@ -198,8 +195,8 @@ class CodeRainWallService : WallpaperService() {
             holder: SurfaceHolder,
             format: Int, width: Int, height: Int
         ) {
-            mViewWidth = width
-            mViewHeight = height
+            viewWidth = width
+            viewHeight = height
             loadColors()
             setDimensions()
             holder.lockCanvas().apply(::fullClear).run(holder::unlockCanvasAndPost)
@@ -213,7 +210,7 @@ class CodeRainWallService : WallpaperService() {
 
         @RequiresApi(Build.VERSION_CODES.O_MR1)
         override fun onComputeColors(): WallpaperColors {
-            val background = fullClearPaint.color
+            val background = fullClearColor
             val foreground = charPaint.color or 0xff000000.toInt()
             val accent = accentPaint.color
             return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) WallpaperColors(
