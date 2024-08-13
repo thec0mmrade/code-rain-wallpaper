@@ -4,14 +4,15 @@ plugins {
 }
 
 android {
+    namespace 'one.zagura.CodeRainWall'
     compileSdk 34
 
     defaultConfig {
         applicationId "one.zagura.CodeRainWall"
         minSdk 21
         targetSdk 34
-        versionCode 2
-        versionName "y24-v1"
+        versionCode 3
+        versionName "y24-v2"
 
         vectorDrawables {
             useSupportLibrary true
@@ -20,7 +21,8 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -35,20 +37,22 @@ android {
         compose true
     }
     composeOptions {
-        kotlinCompilerExtensionVersion compose_version
+        kotlinCompilerExtensionVersion '1.5.15'
     }
-    namespace 'one.zagura.CodeRainWall'
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
 }
 
 dependencies {
     implementation 'com.godaddy.android.colorpicker:compose-color-picker-android:0.4.2'
-    implementation "androidx.datastore:datastore-preferences:1.0.0"
-    implementation 'androidx.core:core-ktx:1.12.0'
-    implementation "androidx.compose.ui:ui:$compose_version"
-    implementation 'androidx.compose.material:material:1.5.4'
-    implementation "androidx.compose.ui:ui-tooling-preview:$compose_version"
-    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
-    implementation 'androidx.activity:activity-compose:1.8.2'
-    debugImplementation "androidx.compose.ui:ui-tooling:$compose_version"
-    debugImplementation "androidx.compose.ui:ui-test-manifest:$compose_version"
+    implementation "androidx.datastore:datastore-preferences:1.1.1"
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation "androidx.compose.ui:ui:1.6.8"
+    implementation 'androidx.compose.material:material:1.6.8'
+    implementation 'androidx.activity:activity-compose:1.9.1'
+    debugImplementation "androidx.compose.ui:ui-tooling:1.6.8"
+    debugImplementation "androidx.compose.ui:ui-test-manifest:1.6.8"
 }

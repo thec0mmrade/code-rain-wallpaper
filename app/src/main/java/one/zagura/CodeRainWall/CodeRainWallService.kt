@@ -46,6 +46,12 @@ class CodeRainWallService : WallpaperService() {
         return super.onStartCommand(intent, flags, startId)
     }
 
+    companion object {
+        private const val trailBlurF = 0.05f
+        private const val blurF = 0.04f
+        private const val glowF = 1.2f
+    }
+
     inner class Engine : WallpaperService.Engine() {
 
         private var viewWidth = 0
@@ -59,9 +65,6 @@ class CodeRainWallService : WallpaperService() {
         private var lastRedY = 0
         private var cellWidth = 64f
         private var cellHeight = 64f
-        private val trailBlurF = 0.05f
-        private val blurF = 0.04f
-        private val glowF = 1.2f
 
         private var clearColor = 0
         private var fullClearColor = 0
@@ -146,13 +149,12 @@ class CodeRainWallService : WallpaperService() {
                             yPositions[i] = 0
                         else
                             yPositions[i]++
-                    } else {
+                    } else
                         waitUntil[i] = System.currentTimeMillis() + Random.nextDouble() * 1200 + 300
-                    }
                 } else {
                     if (paint == accentPaint)
-                        drawText (canvas, text, i, glowPaint)
-                    drawText (canvas, text, i, paint)
+                        drawText(canvas, text, i, glowPaint)
+                    drawText(canvas, text, i, paint)
                 }
             }
         }
