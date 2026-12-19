@@ -23,13 +23,25 @@ sealed interface GlyphSource {
 
     /**
      * Real text: each column spells [words] top to bottom, as a run of
-     * `start word word … end` followed by a short blank gap.
+     * `start word separator word … end` followed by a short blank gap.
+     * Each word is drawn one character per cell.
      */
     class Words(
         val words: List<String>,
         val start: String = "",
+        val separator: String = " ",
         val end: String = "",
-    ) : GlyphSource
+    ) : GlyphSource {
+        fun newRun(random: kotlin.random.Random): String = buildString {
+            append(start)
+            repeat(random.nextInt(2, 5)) {
+                if (it > 0) append(separator)
+                append(words[random.nextInt(words.size)])
+            }
+            append(end)
+            repeat(random.nextInt(1, 4)) { append(' ') }
+        }
+    }
 }
 
 class GlyphSet(
@@ -42,10 +54,22 @@ class GlyphSet(
     val rotation: Float = 0f,
     /** Flip each glyph horizontally (the Matrix-style mirrored katakana look). */
     val mirrored: Boolean = false,
+    /** Text size as a fraction of the cell height. */
+    val textScale: Float = 0.9f,
+    /**
+     * How fast trails fade, as the opacity (0–255) of the background painted over each
+     * frame. Lower values leave longer trails. Word sets apply the same rate to the trails
+     * they redraw themselves.
+     */
+    val trailFade: Int = DEFAULT_TRAIL_FADE,
     /** A few characters shown next to the set's name in settings. */
     val sample: String,
 ) {
     val transformed get() = rotation != 0f || mirrored
+
+    companion object {
+        const val DEFAULT_TRAIL_FADE = 0xdd
+    }
 }
 
 private fun codePoints(first: Int, last: Int) = (first..last).map { String(Character.toChars(it)) }
@@ -91,7 +115,29 @@ object GlyphSets {
         sample = "ᚁᚂᚃᚄᚅ",
     )
 
-    val BUILT_IN = listOf(SITELEN_PONA, KATAKANA, RUNIC, OGHAM)
+    /**
+     * Phyrexian is written top to bottom. The font's glyphs are horizontal, so each is
+     * turned clockwise (as CSS `writing-mode: vertical-rl` does). Letters are 797/1000 em
+     * wide; scaling the text so that width fills the cell lets them join into one line.
+     */
+    val PHYREXIAN = GlyphSet(
+        id = "phyrexian",
+        name = R.string.glyphs_phyrexian,
+        typeface = { ResourcesCompat.getFont(it, R.font.phyrexian_horizontal) },
+        source = GlyphSource.Words(
+            words = PhyrexianWords.ALL,
+            start = PhyrexianWords.LINE_START,
+            separator = PhyrexianWords.WORD_SEPARATOR,
+            end = PhyrexianWords.LINE_END,
+        ),
+        rotation = 90f,
+        textScale = 1f / 0.797f,
+        // Long trails, so the words in each column can be read.
+        trailFade = 0x0a,
+        sample = "wUDk",
+    )
+
+    val BUILT_IN = listOf(SITELEN_PONA, PHYREXIAN, KATAKANA, RUNIC, OGHAM)
 
     /**
      * Whether the device has a font for this set. Sets with their own font always do; sets

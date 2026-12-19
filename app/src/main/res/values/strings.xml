@@ -9,4 +9,5 @@
     <string name="glyphs_runic">Runic</string>
     <string name="glyphs_ogham">Ogham</string>
     <string name="colors">Colors</string>
+    <string name="glyphs_phyrexian">Phyrexian</string>
 </resources>

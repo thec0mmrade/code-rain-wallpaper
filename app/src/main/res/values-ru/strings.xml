@@ -9,4 +9,5 @@
     <string name="glyphs_runic">Руны</string>
     <string name="glyphs_ogham">Огам</string>
     <string name="colors">Цвета</string>
+    <string name="glyphs_phyrexian">Фирексийский</string>
 </resources>
