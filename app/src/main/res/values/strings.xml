@@ -15,4 +15,6 @@
     <string name="custom_chars">Characters</string>
     <string name="rotate_90">Rotate 90°</string>
     <string name="font_invalid">That file isn\'t a TTF or OTF font</string>
+    <string name="color_scheme">Color scheme</string>
+    <string name="rain_color">Rain color</string>
 </resources>

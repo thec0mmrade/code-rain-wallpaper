@@ -15,4 +15,6 @@
     <string name="custom_chars">Caràcters</string>
     <string name="rotate_90">Gira 90°</string>
     <string name="font_invalid">Aquest fitxer no és un tipus de lletra TTF o OTF</string>
+    <string name="color_scheme">Esquema de colors</string>
+    <string name="rain_color">Color de la pluja</string>
 </resources>

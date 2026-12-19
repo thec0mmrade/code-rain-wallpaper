@@ -19,3 +19,11 @@ available under CC BY-SA. The wiki sources them from Wizards of the Coast cards 
 
 Phyrexian and Magic: The Gathering are property of Wizards of the Coast. This is an unofficial
 fan project, not approved or endorsed by Wizards of the Coast.
+
+## Color schemes
+
+The terminal color schemes in `app/src/main/assets/schemes.json` come from
+iTerm2-Color-Schemes by Mark Badolato and contributors
+(https://github.com/mbadolato/iTerm2-Color-Schemes), MIT license; the copyright of each scheme
+belongs to its author. `tools/gen_schemes.py` regenerates the file from a pinned commit of
+that repository.

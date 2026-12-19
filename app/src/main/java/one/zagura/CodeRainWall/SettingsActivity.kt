@@ -17,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import one.zagura.CodeRainWall.ui.ColorSetting
 import one.zagura.CodeRainWall.ui.GlyphSetPicker
+import one.zagura.CodeRainWall.ui.SchemePicker
 import one.zagura.CodeRainWall.ui.SectionHeader
 import one.zagura.CodeRainWall.ui.TitleBar
 import one.zagura.CodeRainWall.ui.theme.CodeRainTheme
@@ -37,6 +38,7 @@ class SettingsActivity : ComponentActivity() {
                     ) {
                         TitleBar(stringResource(id = R.string.app_name))
                         GlyphSetPicker()
+                        SchemePicker()
                         SectionHeader(stringResource(R.string.colors))
                         val index = remember { mutableIntStateOf(-1) }
                         ColorSetting(0, index, R.string.background, BACKGROUND_COLOR_KEY, BACKGROUND_COLOR_DEFAULT)

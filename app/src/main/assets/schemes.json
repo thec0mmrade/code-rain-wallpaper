@@ -1,0 +1,605 @@
+{
+ "source": "iTerm2-Color-Schemes@812b65b2054134e6f359d997cc0149f211ac1ef4",
+ "schemes": [
+  {
+   "name": "Dracula",
+   "background": "#282a36",
+   "normal": [
+    "#21222c",
+    "#ff5555",
+    "#50fa7b",
+    "#f1fa8c",
+    "#bd93f9",
+    "#ff79c6",
+    "#8be9fd",
+    "#f8f8f2"
+   ],
+   "bright": [
+    "#6272a4",
+    "#ff6e6e",
+    "#69ff94",
+    "#ffffa5",
+    "#d6acff",
+    "#ff92df",
+    "#a4ffff",
+    "#ffffff"
+   ]
+  },
+  {
+   "name": "Solarized Dark",
+   "background": "#002b36",
+   "normal": [
+    "#073642",
+    "#dc322f",
+    "#859900",
+    "#b58900",
+    "#268bd2",
+    "#d33682",
+    "#2aa198",
+    "#eee8d5"
+   ],
+   "bright": [
+    "#335e69",
+    "#cb4b16",
+    "#586e75",
+    "#657b83",
+    "#839496",
+    "#6c71c4",
+    "#93a1a1",
+    "#fdf6e3"
+   ]
+  },
+  {
+   "name": "Solarized Light",
+   "background": "#fdf6e3",
+   "normal": [
+    "#073642",
+    "#dc322f",
+    "#859900",
+    "#b58900",
+    "#268bd2",
+    "#d33682",
+    "#2aa198",
+    "#bbb5a2"
+   ],
+   "bright": [
+    "#002b36",
+    "#cb4b16",
+    "#586e75",
+    "#657b83",
+    "#839496",
+    "#6c71c4",
+    "#93a1a1",
+    "#fdf6e3"
+   ]
+  },
+  {
+   "name": "Gruvbox Dark",
+   "background": "#282828",
+   "normal": [
+    "#282828",
+    "#cc241d",
+    "#98971a",
+    "#d79921",
+    "#458588",
+    "#b16286",
+    "#689d6a",
+    "#a89984"
+   ],
+   "bright": [
+    "#928374",
+    "#fb4934",
+    "#b8bb26",
+    "#fabd2f",
+    "#83a598",
+    "#d3869b",
+    "#8ec07c",
+    "#ebdbb2"
+   ]
+  },
+  {
+   "name": "Gruvbox Light",
+   "background": "#fbf1c7",
+   "normal": [
+    "#fbf1c7",
+    "#cc241d",
+    "#98971a",
+    "#d79921",
+    "#458588",
+    "#b16286",
+    "#689d6a",
+    "#7c6f64"
+   ],
+   "bright": [
+    "#928374",
+    "#9d0006",
+    "#79740e",
+    "#b57614",
+    "#076678",
+    "#8f3f71",
+    "#427b58",
+    "#3c3836"
+   ]
+  },
+  {
+   "name": "Nord",
+   "background": "#2e3440",
+   "normal": [
+    "#3b4252",
+    "#bf616a",
+    "#a3be8c",
+    "#ebcb8b",
+    "#81a1c1",
+    "#b48ead",
+    "#88c0d0",
+    "#e5e9f0"
+   ],
+   "bright": [
+    "#596377",
+    "#bf616a",
+    "#a3be8c",
+    "#ebcb8b",
+    "#81a1c1",
+    "#b48ead",
+    "#8fbcbb",
+    "#eceff4"
+   ]
+  },
+  {
+   "name": "Catppuccin Mocha",
+   "background": "#1e1e2e",
+   "normal": [
+    "#45475a",
+    "#f38ba8",
+    "#a6e3a1",
+    "#f9e2af",
+    "#89b4fa",
+    "#f5c2e7",
+    "#94e2d5",
+    "#bac2de"
+   ],
+   "bright": [
+    "#585b70",
+    "#f7aec2",
+    "#c2ecbf",
+    "#fcd682",
+    "#aeccfc",
+    "#f398da",
+    "#b1eae1",
+    "#a6adc8"
+   ]
+  },
+  {
+   "name": "Catppuccin Latte",
+   "background": "#eff1f5",
+   "normal": [
+    "#bcc0cc",
+    "#d20f39",
+    "#40a02b",
+    "#df8e1d",
+    "#1e66f5",
+    "#ea76cb",
+    "#179299",
+    "#5c5f77"
+   ],
+   "bright": [
+    "#acb0be",
+    "#e7103f",
+    "#46b02f",
+    "#e49931",
+    "#3878f6",
+    "#ef95d7",
+    "#19a1a8",
+    "#6c6f85"
+   ]
+  },
+  {
+   "name": "Tokyo Night",
+   "background": "#1a1b26",
+   "normal": [
+    "#15161e",
+    "#f7768e",
+    "#9ece6a",
+    "#e0af68",
+    "#7aa2f7",
+    "#bb9af7",
+    "#7dcfff",
+    "#a9b1d6"
+   ],
+   "bright": [
+    "#414868",
+    "#ff899d",
+    "#9fe044",
+    "#faba4a",
+    "#8db0ff",
+    "#c7a9ff",
+    "#a4daff",
+    "#c0caf5"
+   ]
+  },
+  {
+   "name": "One Half Dark",
+   "background": "#282c34",
+   "normal": [
+    "#282c34",
+    "#e06c75",
+    "#98c379",
+    "#e5c07b",
+    "#61afef",
+    "#c678dd",
+    "#56b6c2",
+    "#dcdfe4"
+   ],
+   "bright": [
+    "#5d677a",
+    "#e06c75",
+    "#98c379",
+    "#e5c07b",
+    "#61afef",
+    "#c678dd",
+    "#56b6c2",
+    "#dcdfe4"
+   ]
+  },
+  {
+   "name": "Monokai Pro",
+   "background": "#2d2a2e",
+   "normal": [
+    "#2d2a2e",
+    "#ff6188",
+    "#a9dc76",
+    "#ffd866",
+    "#fc9867",
+    "#ab9df2",
+    "#78dce8",
+    "#fcfcfa"
+   ],
+   "bright": [
+    "#727072",
+    "#ff6188",
+    "#a9dc76",
+    "#ffd866",
+    "#fc9867",
+    "#ab9df2",
+    "#78dce8",
+    "#fcfcfa"
+   ]
+  },
+  {
+   "name": "Everforest Dark",
+   "background": "#232a2e",
+   "normal": [
+    "#7a8478",
+    "#e67e80",
+    "#a7c080",
+    "#dbbc7f",
+    "#7fbbb3",
+    "#d699b6",
+    "#83c092",
+    "#f2efdf"
+   ],
+   "bright": [
+    "#a6b0a0",
+    "#f85552",
+    "#8da101",
+    "#dfa000",
+    "#3a94c5",
+    "#df69ba",
+    "#35a77c",
+    "#fffbef"
+   ]
+  },
+  {
+   "name": "Kanagawa Wave",
+   "background": "#1f1f28",
+   "normal": [
+    "#090618",
+    "#c34043",
+    "#76946a",
+    "#c0a36e",
+    "#7e9cd8",
+    "#957fb8",
+    "#6a9589",
+    "#c8c093"
+   ],
+   "bright": [
+    "#727169",
+    "#e82424",
+    "#98bb6c",
+    "#e6c384",
+    "#7fb4ca",
+    "#938aa9",
+    "#7aa89f",
+    "#dcd7ba"
+   ]
+  },
+  {
+   "name": "Rosé Pine",
+   "background": "#191724",
+   "normal": [
+    "#26233a",
+    "#eb6f92",
+    "#31748f",
+    "#f6c177",
+    "#9ccfd8",
+    "#c4a7e7",
+    "#ebbcba",
+    "#e0def4"
+   ],
+   "bright": [
+    "#6e6a86",
+    "#eb6f92",
+    "#31748f",
+    "#f6c177",
+    "#9ccfd8",
+    "#c4a7e7",
+    "#ebbcba",
+    "#e0def4"
+   ]
+  },
+  {
+   "name": "GitHub Dark",
+   "background": "#101216",
+   "normal": [
+    "#000000",
+    "#f78166",
+    "#56d364",
+    "#e3b341",
+    "#6ca4f8",
+    "#db61a2",
+    "#2b7489",
+    "#ffffff"
+   ],
+   "bright": [
+    "#4d4d4d",
+    "#f78166",
+    "#56d364",
+    "#e3b341",
+    "#6ca4f8",
+    "#db61a2",
+    "#2b7489",
+    "#ffffff"
+   ]
+  },
+  {
+   "name": "Material",
+   "background": "#eaeaea",
+   "normal": [
+    "#212121",
+    "#b7141f",
+    "#457b24",
+    "#f6981e",
+    "#134eb2",
+    "#560088",
+    "#0e717c",
+    "#afafaf"
+   ],
+   "bright": [
+    "#424242",
+    "#e83b3f",
+    "#7aba3a",
+    "#bfaa00",
+    "#54a4f3",
+    "#aa4dbc",
+    "#26bbd1",
+    "#d9d9d9"
+   ]
+  },
+  {
+   "name": "Ayu",
+   "background": "#0b0e14",
+   "normal": [
+    "#11151c",
+    "#ea6c73",
+    "#7fd962",
+    "#f9af4f",
+    "#53bdfa",
+    "#cda1fa",
+    "#90e1c6",
+    "#c7c7c7"
+   ],
+   "bright": [
+    "#686868",
+    "#f07178",
+    "#aad94c",
+    "#ffb454",
+    "#59c2ff",
+    "#d2a6ff",
+    "#95e6cb",
+    "#ffffff"
+   ]
+  },
+  {
+   "name": "Tomorrow Night",
+   "background": "#1d1f21",
+   "normal": [
+    "#000000",
+    "#cc6666",
+    "#b5bd68",
+    "#f0c674",
+    "#81a2be",
+    "#b294bb",
+    "#8abeb7",
+    "#ffffff"
+   ],
+   "bright": [
+    "#4c4c4c",
+    "#cc6666",
+    "#b5bd68",
+    "#f0c674",
+    "#81a2be",
+    "#b294bb",
+    "#8abeb7",
+    "#ffffff"
+   ]
+  },
+  {
+   "name": "Night Owl",
+   "background": "#011627",
+   "normal": [
+    "#011627",
+    "#ef5350",
+    "#22da6e",
+    "#addb67",
+    "#82aaff",
+    "#c792ea",
+    "#21c7a8",
+    "#ffffff"
+   ],
+   "bright": [
+    "#575656",
+    "#ef5350",
+    "#22da6e",
+    "#ffeb95",
+    "#82aaff",
+    "#c792ea",
+    "#7fdbca",
+    "#ffffff"
+   ]
+  },
+  {
+   "name": "Oceanic Next",
+   "background": "#162c35",
+   "normal": [
+    "#162c35",
+    "#ec5f67",
+    "#99c794",
+    "#fac863",
+    "#6699cc",
+    "#c594c5",
+    "#5fb3b3",
+    "#ffffff"
+   ],
+   "bright": [
+    "#65737e",
+    "#ec5f67",
+    "#99c794",
+    "#fac863",
+    "#6699cc",
+    "#c594c5",
+    "#5fb3b3",
+    "#ffffff"
+   ]
+  },
+  {
+   "name": "Cobalt2",
+   "background": "#132738",
+   "normal": [
+    "#000000",
+    "#ff0000",
+    "#38de21",
+    "#ffe50a",
+    "#1460d2",
+    "#ff005d",
+    "#00bbbb",
+    "#bbbbbb"
+   ],
+   "bright": [
+    "#555555",
+    "#f40e17",
+    "#3bd01d",
+    "#edc809",
+    "#5555ff",
+    "#ff55ff",
+    "#6ae3fa",
+    "#ffffff"
+   ]
+  },
+  {
+   "name": "Synthwave",
+   "background": "#000000",
+   "normal": [
+    "#000000",
+    "#f6188f",
+    "#1ebb2b",
+    "#fdf834",
+    "#2186ec",
+    "#f85a21",
+    "#12c3e2",
+    "#ffffff"
+   ],
+   "bright": [
+    "#7f7094",
+    "#f841a0",
+    "#25c141",
+    "#fdf454",
+    "#2f9ded",
+    "#f97137",
+    "#19cde6",
+    "#ffffff"
+   ]
+  },
+  {
+   "name": "Homebrew",
+   "background": "#000000",
+   "normal": [
+    "#000000",
+    "#990000",
+    "#00a600",
+    "#999900",
+    "#0d0dbf",
+    "#b200b2",
+    "#00a6b2",
+    "#bfbfbf"
+   ],
+   "bright": [
+    "#666666",
+    "#e50000",
+    "#00d900",
+    "#e5e500",
+    "#0000ff",
+    "#e500e5",
+    "#00e5e5",
+    "#e5e5e5"
+   ]
+  },
+  {
+   "name": "Ubuntu",
+   "background": "#300a24",
+   "normal": [
+    "#2e3436",
+    "#cc0000",
+    "#4e9a06",
+    "#c4a000",
+    "#3465a4",
+    "#75507b",
+    "#06989a",
+    "#d3d7cf"
+   ],
+   "bright": [
+    "#555753",
+    "#ef2929",
+    "#8ae234",
+    "#fce94f",
+    "#729fcf",
+    "#ad7fa8",
+    "#34e2e2",
+    "#eeeeec"
+   ]
+  },
+  {
+   "name": "Snazzy",
+   "background": "#1e1f29",
+   "normal": [
+    "#000000",
+    "#fc4346",
+    "#50fb7c",
+    "#f0fb8c",
+    "#49baff",
+    "#fc4cb4",
+    "#8be9fe",
+    "#ededec"
+   ],
+   "bright": [
+    "#555555",
+    "#fc4346",
+    "#50fb7c",
+    "#f0fb8c",
+    "#49baff",
+    "#fc4cb4",
+    "#8be9fe",
+    "#ededec"
+   ]
+  }
+ ]
+}

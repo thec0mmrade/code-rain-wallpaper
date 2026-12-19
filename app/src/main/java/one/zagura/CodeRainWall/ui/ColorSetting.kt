@@ -30,6 +30,7 @@ import com.godaddy.android.colorpicker.ClassicColorPicker
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import one.zagura.CodeRainWall.CodeRainWallService
+import one.zagura.CodeRainWall.SCHEME_KEY
 import one.zagura.CodeRainWall.colorSettings
 
 @Composable
@@ -80,6 +81,8 @@ fun ColorSetting(index: Int, state: MutableIntState, labelID: Int, key: Preferen
                 scope.launch {
                     context.colorSettings.edit { p ->
                         p[key] = it.toColor().toArgb()
+                        // Hand-edited colors no longer match the scheme that was applied.
+                        p.remove(SCHEME_KEY)
                     }
                     context.startService(Intent(context, CodeRainWallService::class.java))
                 }

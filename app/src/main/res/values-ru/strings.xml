@@ -15,4 +15,6 @@
     <string name="custom_chars">Символы</string>
     <string name="rotate_90">Повернуть на 90°</string>
     <string name="font_invalid">Этот файл не является шрифтом TTF или OTF</string>
+    <string name="color_scheme">Цветовая схема</string>
+    <string name="rain_color">Цвет дождя</string>
 </resources>
