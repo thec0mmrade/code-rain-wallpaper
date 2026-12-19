@@ -11,13 +11,13 @@ import android.os.SystemClock
 import android.service.wallpaper.WallpaperService
 import android.view.SurfaceHolder
 import androidx.annotation.RequiresApi
-import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.luminance
 import androidx.core.graphics.toColor
 import androidx.core.graphics.toXfermode
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -45,7 +45,7 @@ class CodeRainWallService : WallpaperService() {
     private val frameRate = 24
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        engines.forEach { it.loadColors() }
+        engines.forEach { it.loadSettings() }
         return super.onStartCommand(intent, flags, startId)
     }
 
@@ -73,40 +73,48 @@ class CodeRainWallService : WallpaperService() {
         private var fullClearColor = 0
         private val charPaint = Paint().apply {
             style = Paint.Style.FILL
-            typeface = ResourcesCompat.getFont(this@CodeRainWallService, R.font.nasin_nanpa)
             textSize = cellHeight * 0.9f
             maskFilter = BlurMaskFilter(cellHeight * blurF, BlurMaskFilter.Blur.NORMAL)
         }
         private val accentTrailPaint = Paint().apply {
             style = Paint.Style.FILL
-            typeface = ResourcesCompat.getFont(this@CodeRainWallService, R.font.nasin_nanpa)
             textSize = cellHeight * 0.9f
             maskFilter = BlurMaskFilter(cellHeight * trailBlurF, BlurMaskFilter.Blur.NORMAL)
         }
         private val accentPaint = Paint().apply {
             style = Paint.Style.FILL
-            typeface = ResourcesCompat.getFont(this@CodeRainWallService, R.font.nasin_nanpa)
             textSize = cellHeight * 0.9f
             maskFilter = BlurMaskFilter(cellHeight * blurF, BlurMaskFilter.Blur.NORMAL)
         }
         private val glowPaint = Paint().apply {
             style = Paint.Style.FILL
-            typeface = ResourcesCompat.getFont(this@CodeRainWallService, R.font.nasin_nanpa)
             textSize = cellHeight * 0.9f
             maskFilter = BlurMaskFilter(cellHeight * glowF, BlurMaskFilter.Blur.NORMAL)
             xfermode = PorterDuff.Mode.ADD.toXfermode()
         }
 
+        private val paints = listOf(charPaint, accentTrailPaint, accentPaint, glowPaint)
+
+        private var glyphSet: GlyphSet? = null
+
         private val drawHandler = Handler(Looper.myLooper()!!)
+        private val scope = MainScope()
         private var visible = false
 
         init {
-            loadColors()
+            loadSettings()
         }
 
-        fun loadColors() {
-            MainScope().launch {
+        fun loadSettings() {
+            scope.launch {
                 val data = colorSettings.data.first()
+                val newSet = GlyphSets.resolve(this@CodeRainWallService, data)
+                if (newSet != glyphSet) {
+                    glyphSet = newSet
+                    val typeface = newSet.typeface(this@CodeRainWallService) ?: Typeface.DEFAULT
+                    paints.forEach { it.typeface = typeface }
+                    setDimensions()
+                }
                 val backgroundColor = (data[BACKGROUND_COLOR_KEY] ?: BACKGROUND_COLOR_DEFAULT) and 0xffffff
                 val foregroundColor = (data[FOREGROUND_COLOR_KEY] ?: FOREGROUND_COLOR_DEFAULT) and 0xffffff
                 clearColor = backgroundColor or 0xdd000000.toInt()
@@ -139,7 +147,7 @@ class CodeRainWallService : WallpaperService() {
 
         private fun draw(canvas: Canvas) {
             for (i in yPositions.indices) {
-                val text = String(Character.toChars(0xf1900 + (Random((System.currentTimeMillis().toInt() / 60) xor i).nextFloat () * 0x88).toInt()))
+                val text = glyphAt(i)
                 val paint = if (abs(lastRedY + lastRedX - i - yPositions[i]) > 3) {
                     lastRedX = i
                     lastRedY = yPositions[i]
@@ -166,7 +174,15 @@ class CodeRainWallService : WallpaperService() {
             }
         }
 
+        private fun glyphAt(i: Int): String = when (val source = glyphSet?.source) {
+            is GlyphSource.Random -> source.chars[
+                (Random((System.currentTimeMillis().toInt() / 60) xor i).nextFloat() * source.chars.size).toInt()
+            ]
+            else -> ""
+        }
+
         private fun drawText(canvas: Canvas, text: String, i: Int, paint: Paint) {
+            if (text.isEmpty()) return
             canvas.drawText(text, xOffset + i * cellWidth, (yPositions[i] + 1) * cellHeight, paint)
         }
 
@@ -193,6 +209,7 @@ class CodeRainWallService : WallpaperService() {
 
         override fun onDestroy() {
             engines -= this
+            scope.cancel()
             drawHandler.removeCallbacks(frameRunnable)
         }
 
@@ -203,7 +220,7 @@ class CodeRainWallService : WallpaperService() {
         }
 
         override fun onSurfaceCreated(holder: SurfaceHolder) {
-            loadColors()
+            loadSettings()
             setDimensions()
             fullClear(holder)
             frame()
@@ -215,7 +232,7 @@ class CodeRainWallService : WallpaperService() {
         ) {
             viewWidth = width
             viewHeight = height
-            loadColors()
+            loadSettings()
             setDimensions()
             fullClear(holder)
             frame()

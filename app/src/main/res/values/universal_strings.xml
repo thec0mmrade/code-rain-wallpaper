@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string translatable="false" name="app_name">Code Rain</string>
+    <string translatable="false" name="glyphs_sitelen_pona">sitelen pona</string>
 </resources>
