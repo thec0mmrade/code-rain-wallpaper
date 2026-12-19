@@ -37,13 +37,15 @@ const val GLOW_COLOR_DEFAULT = 0xdddddd
 
 class CodeRainWallService : WallpaperService() {
 
-    private var engine: Engine? = null
+    // Every live engine: the real wallpaper plus any previews (wallpaper picker, lock
+    // screen). Only touched on the main thread, where all engine callbacks run.
+    private val engines = mutableSetOf<Engine>()
 
-    override fun onCreateEngine() = Engine().also { engine = it }
+    override fun onCreateEngine() = Engine().also { engines += it }
     private val frameRate = 24
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        engine?.loadColors()
+        engines.forEach { it.loadColors() }
         return super.onStartCommand(intent, flags, startId)
     }
 
@@ -127,7 +129,11 @@ class CodeRainWallService : WallpaperService() {
             maxI = (viewHeight / cellHeight).toInt()
         }
 
-        private fun fullClear(canvas: Canvas) = canvas.drawColor(fullClearColor)
+        private fun fullClear(holder: SurfaceHolder) {
+            val canvas = holder.lockCanvas() ?: return
+            canvas.drawColor(fullClearColor)
+            holder.unlockCanvasAndPost(canvas)
+        }
 
         private fun clear(canvas: Canvas) = canvas.drawColor(clearColor)
 
@@ -186,6 +192,7 @@ class CodeRainWallService : WallpaperService() {
         }
 
         override fun onDestroy() {
+            engines -= this
             drawHandler.removeCallbacks(frameRunnable)
         }
 
@@ -198,7 +205,7 @@ class CodeRainWallService : WallpaperService() {
         override fun onSurfaceCreated(holder: SurfaceHolder) {
             loadColors()
             setDimensions()
-            holder.lockCanvas().apply(::fullClear).run(holder::unlockCanvasAndPost)
+            fullClear(holder)
             frame()
         }
 
@@ -210,7 +217,7 @@ class CodeRainWallService : WallpaperService() {
             viewHeight = height
             loadColors()
             setDimensions()
-            holder.lockCanvas().apply(::fullClear).run(holder::unlockCanvasAndPost)
+            fullClear(holder)
             frame()
         }
 
