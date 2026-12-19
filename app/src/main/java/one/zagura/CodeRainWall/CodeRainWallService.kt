@@ -96,6 +96,8 @@ class CodeRainWallService : WallpaperService() {
         private val paints = listOf(charPaint, accentTrailPaint, accentPaint, glowPaint)
 
         private var glyphSet: GlyphSet? = null
+        // Baseline offset that centres a glyph vertically on a point, for transformed sets.
+        private var glyphCenterOffset = 0f
 
         private val drawHandler = Handler(Looper.myLooper()!!)
         private val scope = MainScope()
@@ -113,6 +115,8 @@ class CodeRainWallService : WallpaperService() {
                     glyphSet = newSet
                     val typeface = newSet.typeface(this@CodeRainWallService) ?: Typeface.DEFAULT
                     paints.forEach { it.typeface = typeface }
+                    val metrics = charPaint.fontMetrics
+                    glyphCenterOffset = -(metrics.ascent + metrics.descent) / 2
                     setDimensions()
                 }
                 val backgroundColor = (data[BACKGROUND_COLOR_KEY] ?: BACKGROUND_COLOR_DEFAULT) and 0xffffff
@@ -183,7 +187,17 @@ class CodeRainWallService : WallpaperService() {
 
         private fun drawText(canvas: Canvas, text: String, i: Int, paint: Paint) {
             if (text.isEmpty()) return
-            canvas.drawText(text, xOffset + i * cellWidth, (yPositions[i] + 1) * cellHeight, paint)
+            val set = glyphSet
+            if (set == null || !set.transformed) {
+                canvas.drawText(text, xOffset + i * cellWidth, (yPositions[i] + 1) * cellHeight, paint)
+                return
+            }
+            canvas.save()
+            canvas.translate(xOffset + (i + 0.5f) * cellWidth, (yPositions[i] + 0.5f) * cellHeight)
+            if (set.rotation != 0f) canvas.rotate(set.rotation)
+            if (set.mirrored) canvas.scale(-1f, 1f)
+            canvas.drawText(text, -paint.measureText(text) / 2, glyphCenterOffset, paint)
+            canvas.restore()
         }
 
         // A single instance: Handler.removeCallbacks matches by identity, and every

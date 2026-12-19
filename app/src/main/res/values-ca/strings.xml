@@ -4,4 +4,9 @@
     <string name="accent">Accent</string>
     <string name="glow">Brillantor</string>
     <string name="set_wallpaper">Pixar fons de pantalla</string>
+    <string name="symbols">Símbols</string>
+    <string name="glyphs_katakana">Katakana</string>
+    <string name="glyphs_runic">Rúnic</string>
+    <string name="glyphs_ogham">Ogam</string>
+    <string name="colors">Colors</string>
 </resources>

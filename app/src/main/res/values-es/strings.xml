@@ -4,4 +4,9 @@
     <string name="accent">Acento</string>
     <string name="glow">Brillo</string>
     <string name="set_wallpaper">Fijar fondo de pantalla</string>
+    <string name="symbols">Símbolos</string>
+    <string name="glyphs_katakana">Katakana</string>
+    <string name="glyphs_runic">Rúnico</string>
+    <string name="glyphs_ogham">Ogam</string>
+    <string name="colors">Colores</string>
 </resources>

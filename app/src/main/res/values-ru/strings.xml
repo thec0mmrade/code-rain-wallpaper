@@ -4,4 +4,9 @@
     <string name="accent">Акцент</string>
     <string name="glow">Свет</string>
     <string name="set_wallpaper">Установить фон экрана</string>
+    <string name="symbols">Символы</string>
+    <string name="glyphs_katakana">Катакана</string>
+    <string name="glyphs_runic">Руны</string>
+    <string name="glyphs_ogham">Огам</string>
+    <string name="colors">Цвета</string>
 </resources>
