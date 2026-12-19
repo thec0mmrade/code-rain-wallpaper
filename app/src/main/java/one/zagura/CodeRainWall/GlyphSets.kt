@@ -9,6 +9,7 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import java.io.File
 
 val GLYPH_SET_KEY = stringPreferencesKey("glyphSet")
 val CUSTOM_CHARS_KEY = stringPreferencesKey("customChars")
@@ -150,8 +151,75 @@ object GlyphSets {
         return paint.hasGlyph(first)
     }
 
+    const val CUSTOM_ID = "custom"
+
+    /** Where an imported font is kept: a private copy, so it survives the original moving. */
+    fun customFontFile(context: Context) = File(context.filesDir, "custom_font")
+
+    /** Printable ASCII, used when the custom set has no characters saved. */
+    val DEFAULT_CUSTOM_CHARS = (0x21..0x7e).joinToString("") { it.toChar().toString() }
+
+    // resolve() runs on every settings change; reuse the custom set while nothing it depends
+    // on has changed, so the engine doesn't reset its columns for an unrelated color edit.
+    private var customKey: Triple<String, Boolean, Long>? = null
+    private var customSet: GlyphSet? = null
+
     fun resolve(context: Context, prefs: Preferences): GlyphSet {
         val id = prefs[GLYPH_SET_KEY] ?: GLYPH_SET_DEFAULT
+        if (id == CUSTOM_ID) custom(context, prefs)?.let { return it }
         return BUILT_IN.firstOrNull { it.id == id } ?: SITELEN_PONA
     }
+
+    private fun custom(context: Context, prefs: Preferences): GlyphSet? {
+        val file = customFontFile(context)
+        if (!file.exists()) return null
+        val chars = prefs[CUSTOM_CHARS_KEY]?.takeIf { it.isNotBlank() } ?: DEFAULT_CUSTOM_CHARS
+        val rotate = prefs[CUSTOM_ROTATE_KEY] ?: false
+        val key = Triple(chars, rotate, file.lastModified())
+        if (key == customKey) customSet?.let { return it }
+        val glyphs = splitGlyphs(chars).filter { it.isNotBlank() }.distinct()
+        if (glyphs.isEmpty()) return null
+        return GlyphSet(
+            id = CUSTOM_ID,
+            name = R.string.glyphs_custom,
+            typeface = { runCatching { Typeface.createFromFile(customFontFile(it)) }.getOrNull() },
+            source = GlyphSource.Random(glyphs),
+            rotation = if (rotate) 90f else 0f,
+            sample = glyphs.take(5).joinToString(""),
+        ).also {
+            customKey = key
+            customSet = it
+        }
+    }
+
+    /**
+     * Whether [file] starts like a font Android can load (TrueType, OpenType or a collection).
+     * Typeface.createFromFile() doesn't fail on other files; it quietly returns the default font.
+     */
+    fun looksLikeFont(file: File): Boolean {
+        val magic = ByteArray(4)
+        val n = runCatching { file.inputStream().use { it.read(magic) } }.getOrDefault(0)
+        if (n < 4) return false
+        val tag = String(magic, Charsets.ISO_8859_1)
+        return tag == "\u0000\u0001\u0000\u0000" || tag == "OTTO" || tag == "true" || tag == "ttcf"
+    }
+
+    /** The printable ASCII characters [typeface] has its own glyphs for (all of them before API 23). */
+    fun charsIn(typeface: Typeface): String {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return DEFAULT_CUSTOM_CHARS
+        val paint = Paint().apply { this.typeface = typeface }
+        return DEFAULT_CUSTOM_CHARS.filter { paint.hasGlyph(it.toString()) }.ifEmpty { DEFAULT_CUSTOM_CHARS }
+    }
+}
+
+/** Split text into user-visible characters (code points), keeping surrogate pairs together. */
+fun splitGlyphs(text: String): List<String> {
+    val out = ArrayList<String>()
+    var i = 0
+    while (i < text.length) {
+        val n = Character.charCount(text.codePointAt(i))
+        out += text.substring(i, i + n)
+        i += n
+    }
+    return out
 }

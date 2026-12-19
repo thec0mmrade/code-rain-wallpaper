@@ -10,4 +10,9 @@
     <string name="glyphs_ogham">Ogam</string>
     <string name="colors">Colors</string>
     <string name="glyphs_phyrexian">Pirexià</string>
+    <string name="glyphs_custom">Tipus de lletra propi</string>
+    <string name="choose_font">Tria un fitxer de tipus de lletra…</string>
+    <string name="custom_chars">Caràcters</string>
+    <string name="rotate_90">Gira 90°</string>
+    <string name="font_invalid">Aquest fitxer no és un tipus de lletra TTF o OTF</string>
 </resources>

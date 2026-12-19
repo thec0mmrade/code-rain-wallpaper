@@ -10,4 +10,9 @@
     <string name="glyphs_ogham">Огам</string>
     <string name="colors">Цвета</string>
     <string name="glyphs_phyrexian">Фирексийский</string>
+    <string name="glyphs_custom">Свой шрифт</string>
+    <string name="choose_font">Выбрать файл шрифта…</string>
+    <string name="custom_chars">Символы</string>
+    <string name="rotate_90">Повернуть на 90°</string>
+    <string name="font_invalid">Этот файл не является шрифтом TTF или OTF</string>
 </resources>

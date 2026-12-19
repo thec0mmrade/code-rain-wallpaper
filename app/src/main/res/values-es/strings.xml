@@ -10,4 +10,9 @@
     <string name="glyphs_ogham">Ogam</string>
     <string name="colors">Colores</string>
     <string name="glyphs_phyrexian">Pirexiano</string>
+    <string name="glyphs_custom">Fuente personalizada</string>
+    <string name="choose_font">Elegir archivo de fuente…</string>
+    <string name="custom_chars">Caracteres</string>
+    <string name="rotate_90">Girar 90°</string>
+    <string name="font_invalid">Ese archivo no es una fuente TTF u OTF</string>
 </resources>
