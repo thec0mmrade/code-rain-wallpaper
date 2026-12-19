@@ -9,8 +9,11 @@ file when a version is released.
 
 ## [Unreleased]
 
-Changes in the [thec0mmrade/code-rain-wallpaper](https://github.com/thec0mmrade/code-rain-wallpaper)
-fork, on top of upstream `y24-v2`.
+## [y26-v1] (4) - 2026-12-19
+
+First release of the [thec0mmrade/code-rain-wallpaper](https://github.com/thec0mmrade/code-rain-wallpaper)
+fork, on top of upstream `y24-v2`. Signed with the fork's own key, so a copy installed from
+F-Droid (upstream's key) has to be uninstalled before installing this one.
 
 ### Added
 - **Symbol sets**, chosen in a new Symbols section of the settings:
@@ -73,6 +76,7 @@ fork, on top of upstream `y24-v2`.
 
 First release.
 
-[Unreleased]: https://github.com/thec0mmrade/code-rain-wallpaper/compare/y24-v2...main
+[Unreleased]: https://github.com/thec0mmrade/code-rain-wallpaper/compare/y26-v1...main
+[y26-v1]: https://github.com/thec0mmrade/code-rain-wallpaper/compare/y24-v2...y26-v1
 [y24-v2]: https://github.com/thec0mmrade/code-rain-wallpaper/compare/y24-v1...y24-v2
 [y24-v1]: https://github.com/thec0mmrade/code-rain-wallpaper/releases/tag/y24-v1

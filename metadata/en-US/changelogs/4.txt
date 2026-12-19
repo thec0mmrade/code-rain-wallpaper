@@ -1,0 +1,5 @@
+New symbol sets: vertical Phyrexian that spells real words, Katakana, Runic, Ogham, or your own font
+
+25 terminal color schemes (Dracula, Solarized, Gruvbox, Nord, Catppuccin…) with a choice of rain color
+
+Fixed rain running twice as fast, a crash when the wallpaper starts, and color changes not applying after a preview
