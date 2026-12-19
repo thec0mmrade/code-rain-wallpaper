@@ -7,6 +7,7 @@ import android.graphics.*
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.service.wallpaper.WallpaperService
 import android.view.SurfaceHolder
 import androidx.annotation.RequiresApi
@@ -163,27 +164,35 @@ class CodeRainWallService : WallpaperService() {
             canvas.drawText(text, xOffset + i * cellWidth, (yPositions[i] + 1) * cellHeight, paint)
         }
 
+        // A single instance: Handler.removeCallbacks matches by identity, and every
+        // `::frame` expression would create a new Runnable that never matches.
+        private val frameRunnable = Runnable { frame() }
+
+        // Frames are scheduled on a fixed clock so drawing time doesn't add to the
+        // interval. maxOf() resyncs after a pause or a frame that ran long.
+        private var nextFrameAt = 0L
+
         private fun frame() {
+            drawHandler.removeCallbacks(frameRunnable)
             val holder = surfaceHolder
-            Thread.sleep(10)
-            holder.lockCanvas().also {
-                clear(it)
-                draw(it)
-            }.run(holder::unlockCanvasAndPost)
-            drawHandler.removeCallbacks(::frame)
+            val canvas = holder.lockCanvas() ?: return
+            clear(canvas)
+            draw(canvas)
+            holder.unlockCanvasAndPost(canvas)
             if (visible) {
-                drawHandler.postDelayed(::frame, 1000L / frameRate)
+                nextFrameAt = maxOf(nextFrameAt + 1000L / frameRate, SystemClock.uptimeMillis())
+                drawHandler.postAtTime(frameRunnable, nextFrameAt)
             }
         }
 
         override fun onDestroy() {
-            drawHandler.removeCallbacks(::frame)
+            drawHandler.removeCallbacks(frameRunnable)
         }
 
         override fun onVisibilityChanged(visible: Boolean) {
             this.visible = visible
             if (visible) frame()
-            else drawHandler.removeCallbacks(::frame)
+            else drawHandler.removeCallbacks(frameRunnable)
         }
 
         override fun onSurfaceCreated(holder: SurfaceHolder) {
@@ -207,7 +216,7 @@ class CodeRainWallService : WallpaperService() {
 
         override fun onSurfaceDestroyed(holder: SurfaceHolder?) {
             visible = false
-            drawHandler.removeCallbacks(::frame)
+            drawHandler.removeCallbacks(frameRunnable)
         }
 
         @RequiresApi(Build.VERSION_CODES.O_MR1)
