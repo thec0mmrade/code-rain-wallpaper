@@ -1,0 +1,1 @@
+New chromatic aberration effect: red and cyan fringes around every glyph, with a strength slider and occasional glitch bursts

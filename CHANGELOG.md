@@ -9,6 +9,8 @@ file when a version is released.
 
 ## [Unreleased]
 
+## [y26-v2] (5) - 2026-12-19
+
 ### Added
 - **Chromatic aberration** effect, in a new Effects section of the settings: every glyph gets a
   red fringe on its left and a cyan fringe on its right, with a strength slider (1–10 px).
@@ -81,7 +83,8 @@ F-Droid (upstream's key) has to be uninstalled before installing this one.
 
 First release.
 
-[Unreleased]: https://github.com/thec0mmrade/code-rain-wallpaper/compare/y26-v1...main
+[Unreleased]: https://github.com/thec0mmrade/code-rain-wallpaper/compare/y26-v2...main
+[y26-v2]: https://github.com/thec0mmrade/code-rain-wallpaper/compare/y26-v1...y26-v2
 [y26-v1]: https://github.com/thec0mmrade/code-rain-wallpaper/compare/y24-v2...y26-v1
 [y24-v2]: https://github.com/thec0mmrade/code-rain-wallpaper/compare/y24-v1...y24-v2
 [y24-v1]: https://github.com/thec0mmrade/code-rain-wallpaper/releases/tag/y24-v1
