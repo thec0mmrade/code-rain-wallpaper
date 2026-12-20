@@ -17,4 +17,7 @@
     <string name="font_invalid">Этот файл не является шрифтом TTF или OTF</string>
     <string name="color_scheme">Цветовая схема</string>
     <string name="rain_color">Цвет дождя</string>
+    <string name="effects">Эффекты</string>
+    <string name="chromatic_aberration">Хроматическая аберрация</string>
+    <string name="strength">Сила</string>
 </resources>

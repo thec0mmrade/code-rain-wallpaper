@@ -9,6 +9,11 @@ file when a version is released.
 
 ## [Unreleased]
 
+### Added
+- **Chromatic aberration** effect, in a new Effects section of the settings: every glyph gets a
+  red fringe on its left and a cyan fringe on its right, with a strength slider (1–10 px).
+  Every few seconds a short glitch burst briefly widens and flickers the fringes.
+
 ## [y26-v1] (4) - 2026-12-19
 
 First release of the [thec0mmrade/code-rain-wallpaper](https://github.com/thec0mmrade/code-rain-wallpaper)

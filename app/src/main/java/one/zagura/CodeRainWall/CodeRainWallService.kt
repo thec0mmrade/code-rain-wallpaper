@@ -14,6 +14,7 @@ import androidx.annotation.RequiresApi
 import androidx.core.graphics.luminance
 import androidx.core.graphics.toColor
 import androidx.core.graphics.toXfermode
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.MainScope
@@ -38,6 +39,14 @@ const val FOREGROUND_COLOR_DEFAULT = 0x999999
 const val ACCENT_COLOR_DEFAULT = 0xffffff
 const val GLOW_COLOR_DEFAULT = 0xdddddd
 
+val ABERRATION_KEY = booleanPreferencesKey("aberration")
+val ABERRATION_STRENGTH_KEY = intPreferencesKey("aberrationStrength")
+
+const val ABERRATION_DEFAULT = false
+/** Pixels the red and cyan fringes are shifted to either side of a glyph. */
+const val ABERRATION_STRENGTH_DEFAULT = 3
+val ABERRATION_STRENGTH_RANGE = 1..10
+
 /** A glyph left behind in a word set's trail: [born] is the frame it was written. */
 private class TrailGlyph(val row: Int, val char: Char, val born: Int, val strong: Boolean)
 
@@ -59,6 +68,14 @@ class CodeRainWallService : WallpaperService() {
         private const val trailBlurF = 0.05f
         private const val blurF = 0.04f
         private const val glowF = 1.2f
+
+        // Chromatic aberration: a red ghost on one side of each glyph and a cyan one on the
+        // other, drawn under the glyph at this fraction of its opacity.
+        private const val FRINGE_RED = 0xff0000
+        private const val FRINGE_CYAN = 0x00ffff
+        private const val FRINGE_ALPHA = 0.6f
+        // Glitch bursts: roughly one every 150 frames (~6 s), 80–250 ms long, 2–4× wider.
+        private const val GLITCH_CHANCE = 150
     }
 
     inner class Engine : WallpaperService.Engine() {
@@ -118,6 +135,12 @@ class CodeRainWallService : WallpaperService() {
         // Baseline offset that centres a glyph vertically on a point, for transformed sets.
         private var glyphCenterOffset = 0f
 
+        // Chromatic aberration strength in pixels (0 = off), the shift used this frame
+        // (wider and flickering during a glitch burst), and when the current burst ends.
+        private var aberration = 0
+        private var frameShift = 0f
+        private var glitchUntil = 0L
+
         private val drawHandler = Handler(Looper.myLooper()!!)
         private val scope = MainScope()
         private var visible = false
@@ -150,6 +173,11 @@ class CodeRainWallService : WallpaperService() {
                 accentTrailPaint.color = foregroundColor or 0xff000000.toInt()
                 accentPaint.color = (data[ACCENT_COLOR_KEY] ?: ACCENT_COLOR_DEFAULT) or 0xff000000.toInt()
                 glowPaint.color = (data[GLOW_COLOR_KEY] ?: GLOW_COLOR_DEFAULT) or 0xff000000.toInt()
+                aberration =
+                    if (data[ABERRATION_KEY] ?: ABERRATION_DEFAULT)
+                        (data[ABERRATION_STRENGTH_KEY] ?: ABERRATION_STRENGTH_DEFAULT)
+                            .coerceIn(ABERRATION_STRENGTH_RANGE)
+                    else 0
                 val decay = 1f - fade / 255f
                 val frames = ceil(ln(1f / 255f) / ln(decay)).toInt()
                 trailAlpha = FloatArray(frames + 1) { decay.pow(it) }
@@ -180,20 +208,58 @@ class CodeRainWallService : WallpaperService() {
         private fun clear(canvas: Canvas) =
             canvas.drawColor(if (keepsTrails) fullClearColor else clearColor)
 
-        /** Pre-render every character a word set uses, blurred, in the foreground color. */
+        /**
+         * Pre-render every character a word set uses, blurred, in the foreground color. With
+         * chromatic aberration on, the steady fringes are baked in, so the long trails cost
+         * nothing extra per frame; glitch bursts only move the live column heads.
+         */
         private fun rebuildGlyphCache(foregroundColor: Int) {
             glyphCache.clear()
             val source = glyphSet?.source as? GlyphSource.Words ?: return
             val paint = Paint(charPaint).apply { color = foregroundColor or 0xff000000.toInt() }
             val chars = (source.words.joinToString("") + source.start + source.separator + source.end)
                 .toSet() - ' '
-            val w = (cellWidth * 2).toInt()
+            val shift = aberration.toFloat()
+            val w = (cellWidth * 2 + shift * 2).toInt()
             val h = (cellHeight * 2).toInt()
             for (c in chars) {
                 val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-                drawGlyph(Canvas(bitmap), c.toString(), w / 2f, h / 2f, paint)
+                val canvas = Canvas(bitmap)
+                val text = c.toString()
+                if (shift != 0f) withFringes(paint) { color ->
+                    paint.color = color
+                    val dx = if (color and 0xffffff == FRINGE_RED) -shift else shift
+                    drawGlyph(canvas, text, w / 2f + dx, h / 2f, paint)
+                }
+                drawGlyph(canvas, text, w / 2f, h / 2f, paint)
                 glyphCache[c] = bitmap
             }
+        }
+
+        /**
+         * Call [draw] once with the red and once with the cyan fringe color, each carrying
+         * [FRINGE_ALPHA] of [paint]'s current opacity, then restore [paint]'s color.
+         */
+        private inline fun withFringes(paint: Paint, draw: (color: Int) -> Unit) {
+            val original = paint.color
+            val alpha = (Color.alpha(original) * FRINGE_ALPHA).toInt() shl 24
+            draw(FRINGE_RED or alpha)
+            draw(FRINGE_CYAN or alpha)
+            paint.color = original
+        }
+
+        /** The fringe shift for this frame: steady, or wider and flickering during a glitch. */
+        private fun updateFrameShift() {
+            if (aberration == 0) {
+                frameShift = 0f
+                return
+            }
+            val now = SystemClock.uptimeMillis()
+            if (now >= glitchUntil && Random.nextInt(GLITCH_CHANCE) == 0)
+                glitchUntil = now + Random.nextLong(80, 251)
+            frameShift = if (now < glitchUntil)
+                aberration * Random.nextInt(2, 5) * (if (Random.nextBoolean()) 1f else -1f)
+            else aberration.toFloat()
         }
 
         private fun drawCached(canvas: Canvas, glyph: TrailGlyph, column: Int, alpha: Float) {
@@ -221,6 +287,7 @@ class CodeRainWallService : WallpaperService() {
         private fun draw(canvas: Canvas) {
             if (keepsTrails) drawTrails(canvas)
             frameCount++
+            updateFrameShift()
             for (i in yPositions.indices) {
                 val text = glyphAt(i)
                 val paint = if (abs(lastRedY + lastRedX - i - yPositions[i]) > 3) {
@@ -274,6 +341,19 @@ class CodeRainWallService : WallpaperService() {
 
         private fun drawText(canvas: Canvas, text: String, i: Int, paint: Paint) {
             if (text.isEmpty()) return
+            // The glow is already a wide soft blur; fringing it would cost the most and show least.
+            if (frameShift != 0f && paint !== glowPaint) withFringes(paint) { color ->
+                paint.color = color
+                val dx = if (color and 0xffffff == FRINGE_RED) -frameShift else frameShift
+                canvas.save()
+                canvas.translate(dx, 0f)
+                drawTextPlain(canvas, text, i, paint)
+                canvas.restore()
+            }
+            drawTextPlain(canvas, text, i, paint)
+        }
+
+        private fun drawTextPlain(canvas: Canvas, text: String, i: Int, paint: Paint) {
             val set = glyphSet
             if (set == null || !(set.transformed || keepsTrails)) {
                 canvas.drawText(text, xOffset + i * cellWidth, (yPositions[i] + 1) * cellHeight, paint)

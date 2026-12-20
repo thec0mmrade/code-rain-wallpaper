@@ -17,4 +17,7 @@
     <string name="font_invalid">Ese archivo no es una fuente TTF u OTF</string>
     <string name="color_scheme">Esquema de colores</string>
     <string name="rain_color">Color de la lluvia</string>
+    <string name="effects">Efectos</string>
+    <string name="chromatic_aberration">Aberración cromática</string>
+    <string name="strength">Intensidad</string>
 </resources>
